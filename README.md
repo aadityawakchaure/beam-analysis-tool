@@ -80,10 +80,22 @@ sampling the beam at discrete points.
 | Off-centre point load | Max deflection (mm) | 4.552 | 4.552 | 0.0001 |
 
 The deflection results agree with the analytical formulas to within 0.001%.
-Peak moments agree to within 0.1%, limited by the spacing of the points.
+Peak moments agree to within about 0.1%, limited by the spacing of the points.
+
+## Example scenarios
+
+| Scenario | Inputs (L, P, a, w) | R_A / R_B (kN) | M_max (kNm) | Deflection (mm) | Stress (MPa) | Deflection check | Stress check |
+|---|---|---|---|---|---|---|---|
+| Default (combined) | 6, 20, 2, 10 | 43.33 / 36.67 | 67.22 | 14.45 (limit 16.67) | 119.8 | PASS | PASS |
+| Load at support A | 6, 20, 0, 10 | 50.00 / 30.00 | 45.00 | 9.92 (limit 16.67) | 80.2 | PASS | PASS |
+| Load at support B | 6, 20, 6, 10 | 30.00 / 50.00 | 45.00 | 9.92 (limit 16.67) | 80.2 | PASS | PASS |
+| Undersized section | 6, 20, 2, 10 | 43.33 / 36.67 | 67.22 | 52.49 (limit 16.67) | 286.1 | FAIL | FAIL |
+| Long span | 12, 20, 4, 10 | 73.33 / 66.67 | 222.22 | 194.90 (limit 33.33) | 396.1 | FAIL | FAIL |
+| Deflection governs | 10, 0, 0, 5 | 25.00 / 25.00 | 62.50 | 38.28 (limit 27.78) | 111.4 | FAIL | PASS |
 
 ## Example output
 ![Default case](results/beam_diagrams.png)
+Default case: L = 6 m, P = 20 kN at 2 m, w = 10 kN/m. R_A = 43.33 kN, R_B = 36.67 kN, M_max = 67.22 kNm, max deflection 14.4 mm, stress 119.8 MPa. Both checks pass.
 
 ## Assumptions and limitations
 - Simply supported beam, constant EI, linear elastic, small deflections
