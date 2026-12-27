@@ -84,6 +84,8 @@ Peak moments agree to within about 0.1%, limited by the spacing of the points.
 
 ## Example scenarios
 
+Each scenario uses E = 200 GPa and the same checks as the main tool (deflection ≤ L/360, stress ≤ 165 MPa). The default section is I = 8.503×10⁻⁵ m⁴, Z = 5.61×10⁻⁴ m³; the undersized section is I = 2.34×10⁻⁵ m⁴, Z = 2.35×10⁻⁴ m³.
+
 | Scenario | Inputs (L, P, a, w) | R_A / R_B (kN) | M_max (kNm) | Deflection (mm) | Stress (MPa) | Deflection check | Stress check |
 |---|---|---|---|---|---|---|---|
 | Default (combined) | 6, 20, 2, 10 | 43.33 / 36.67 | 67.22 | 14.45 (limit 16.67) | 119.8 | PASS | PASS |
