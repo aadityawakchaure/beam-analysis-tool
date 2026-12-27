@@ -76,4 +76,14 @@ error if any result is off by more than 1%.
   code-compliant design (no shear, buckling or load factors)
 
 ## Files
-(List of .m files and what each does.)
+
+| File | Purpose |
+|---|---|
+| `main_beam.m` | Main script: takes inputs (with defaults), runs the analysis, prints results and saves plots |
+| `getInput.m` | Helper that prompts for a number and returns a default if Enter is pressed |
+| `beamReactions.m` | Calculates the support reactions R_A and R_B |
+| `beamDiagrams.m` | Calculates shear force and bending moment along the beam |
+| `beamDeflection.m` | Calculates slope and deflection by numerical double integration |
+| `run_tests.m` | Automated tests comparing results to closed-form solutions |
+| `validation_table.m` | Prints the expected vs computed table used in the Validation section |
+| `results/` | Example output figures |
