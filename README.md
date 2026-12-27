@@ -65,7 +65,22 @@ error if any result is off by more than 1%.
 | Central load (L=6, P=20) | Max deflection | 5.292 mm | 5.292 mm | 0.0004% |
 
 ## Validation
-(Table of cases 1-3 with expected vs. computed values and % error.)
+
+Results were compared against closed-form solutions for three load cases
+(L = 6 m, E = 200 GPa, I = 8.503×10⁻⁵ m⁴). The remaining error comes from
+sampling the beam at discrete points.
+
+| Case | Quantity | Exact | Computed | Error (%) |
+|---|---|---|---|---|
+| UDL only | Max moment (kNm) | 45.000 | 45.000 | 0.0001 |
+| UDL only | Max deflection (mm) | 9.923 | 9.923 | 0.0003 |
+| Central point load | Max moment (kNm) | 30.000 | 29.970 | 0.1001 |
+| Central point load | Max deflection (mm) | 5.292 | 5.292 | 0.0004 |
+| Off-centre point load | Max moment (kNm) | 26.667 | 26.667 | 0.0000 |
+| Off-centre point load | Max deflection (mm) | 4.552 | 4.552 | 0.0001 |
+
+The deflection results agree with the analytical formulas to within 0.001%.
+Peak moments agree to within 0.1%, limited by the spacing of the points.
 
 ## Example output
 ![Default case](results/beam_diagrams.png)
