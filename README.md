@@ -17,8 +17,43 @@ under a point load and a UDL, with simple stress and deflection checks.
 3. Run `run_tests.m` to check the code against hand calculations.
 
 ## Method
-(2-3 lines: equilibrium for reactions, V and M by sections, EI·y'' = M,
-boundary conditions y(0) = y(L) = 0.)
+
+The beam is simply supported (pin at A, roller at B) with span L, a point load P
+at distance a from A, and a uniformly distributed load w over the full span.
+Sagging moment is positive and downward deflection is negative.
+
+**1. Reactions** (equilibrium, moments about each support):
+
+    R_A = P(L − a)/L + wL/2
+    R_B = P·a/L + wL/2
+
+The code checks that R_A + R_B = P + wL.
+
+**2. Shear force and bending moment** (cutting the beam at x and taking the left side):
+
+    x < a:   V = R_A − w·x            M = R_A·x − w·x²/2
+    x ≥ a:   V = R_A − P − w·x        M = R_A·x − P(x − a) − w·x²/2
+
+These are evaluated at once over a vector of points along the beam, using a
+logical mask for the x ≥ a region instead of a loop.
+
+**3. Deflection** (Euler-Bernoulli beam theory):
+
+    EI · d²y/dx² = M(x)
+
+M/EI is integrated twice with `cumtrapz` (cumulative trapezoidal integration).
+The integration constants come from the boundary conditions y(0) = 0 and
+y(L) = 0, which fix the deflected shape.
+
+**4. Design checks:**
+
+    Max bending stress = M_max / Z   (compared with the allowable stress)
+    Max deflection                   (compared with L / 360)
+
+**Assumptions:** constant EI, linear elastic material, small deflections, and
+no shear deformation. The stress and deflection limits are simplified checks
+and not a full code-compliant design.
+
 
 ## Testing
 `run_tests.m` compares the tool against closed-form solutions and stops with an
